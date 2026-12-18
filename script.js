@@ -39,7 +39,7 @@ if(grid) grid.innerHTML=categories.map((category,index)=>`<a class="category-car
 const offerGrid=document.querySelector('#full-offer');
 if(offerGrid) offerGrid.innerHTML=categories.map((category,index)=>`<section class="offer-category" id="dzial-${index+1}"><div class="offer-category-head"><h2>${category.name}</h2></div>${productPhotos[index].length?`<div class="product-grid">${productPhotos[index].map(([name,src])=>`<article class="product-card"><div class="product-photo"><img src="${src}" alt="${name}" loading="lazy"></div><h3>${name}</h3></article>`).join('')}${category.items.filter(item=>!productPhotos[index].some(([name])=>name===item)).map(name=>`<article class="product-card product-text"><div class="product-photo product-no-photo" aria-hidden="true"></div><h3>${name}</h3></article>`).join('')}</div>`:`<ul class="offer-item-list">${category.items.map(item=>`<li>${item}</li>`).join('')}</ul>`}</section>`).join('');
 const jump=document.querySelector('#offer-jump');
-if(jump) jump.innerHTML=categories.map((category,index)=>`<a href="#dzial-${index+1}">${category.name}<span>↓</span></a>`).join('');
+if(jump) jump.innerHTML=categories.map((category,index)=>`<a href="#dzial-${index+1}">${category.name}</a>`).join('');
 const toggle=document.querySelector('.menu-toggle');const nav=document.querySelector('.main-nav');
 if(toggle&&nav) toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('open',!open)});
 document.querySelectorAll('.main-nav a').forEach(link=>link.addEventListener('click',()=>{nav?.classList.remove('open');toggle?.setAttribute('aria-expanded','false')}));
